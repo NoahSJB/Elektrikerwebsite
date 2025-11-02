@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Elektro Muster GmbH - Ihr Meisterbetrieb für Elektroinstallationen, Smart Home und E-Mobilität">
+    <title>Elektro Muster GmbH - Meisterbetrieb für Elektrotechnik</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #0066cc;
+            --accent-color: #ffd700;
+            --text-dark: #1a1a1a;
+            --text-gray: #666;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+        
+        /* Header & Hero Section */
+        .hero {
+            position: relative;
+            height: 600px;
+            background: linear-gradient(135deg, rgba(0,102,204,0.95) 0%, rgba(0,51,153,0.95) 100%),
+                        url('https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=1600&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+        
+        /* WICHTIG: Dieser Subtitel kann einfach angepasst werden */
+        .hero-subtitle {
+            font-size: 1.2rem;
+            font-weight: 400;
+            background-color: rgba(255, 215, 0, 0.2);
+            padding: 15px 25px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+            margin-top: 20px;
+        }
+        
+        .hero-tagline {
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Container & Sections */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--text-dark);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: var(--bg-light);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 5px 30px rgba(0,0,0,0.15);
+        }
+        
+        .service-icon {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .service-card p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+        
+        /* About Section */
+        .about {
+            background: var(--white);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .about-text p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+        
+        .about-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        
+        /* Contact Section */
+        .contact {
+            background: var(--bg-light);
+        }
+        
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+        
+        .contact-item svg {
+            width: 24px;
+            height: 24px;
+            margin-right: 15px;
+            fill: var(--primary-color);
+            flex-shrink: 0;
+        }
+        
+        .contact-item a {
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .contact-item a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        
+        .contact-form h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        .submit-btn {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background: #0052a3;
+            transform: translateY(-2px);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: var(--white);
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-tagline {
+                font-size: 1.1rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: 50px 0;
+            }
+        }
+        
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: #4caf50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <!-- ANPASSBAR: Firmenname -->
+            <h1>Elektro Muster GmbH</h1>
+            
+            <!-- ANPASSBAR: Untertitel/Tagline -->
+            <p class="hero-tagline">Ihr Meisterbetrieb für moderne Elektrotechnik</p>
+            
+            <!-- ANPASSBAR: Status-Nachricht / Hinweis 
+                 Hier können Sie Urlaubszeiten, Wartezeiten oder andere Hinweise eintragen -->
+            <p class="hero-subtitle">
+                📅 Hinweis: Aktuell kann es aufgrund hoher Auftragslage zu längeren Wartezeiten kommen. Vielen Dank für Ihr Verständnis!
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">Unsere Leistungen</h2>
+            
+            <div class="services-grid">
+                <!-- Service 1: ANPASSBAR -->
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80" alt="Elektroinstallation" class="service-icon">
+                    <h3>Elektroinstallationen</h3>
+                    <p>Professionelle Installation elektrischer Anlagen im Neu- und Altbau. Von der Planung bis zur Abnahme – alles aus einer Hand.</p>
+                </div>
+                
+                <!-- Service 2: ANPASSBAR -->
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1558002038-1055907df827?w=600&q=80" alt="Smart Home" class="service-icon">
+                    <h3>Smart Home Lösungen</h3>
+                    <p>Intelligente Gebäudetechnik für mehr Komfort und Energieeffizienz. Wir machen Ihr Zuhause smart und zukunftssicher.</p>
+                </div>
+                
+                <!-- Service 3: ANPASSBAR -->
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=600&q=80" alt="E-Mobilität" class="service-icon">
+                    <h3>Wallbox Installation</h3>
+                    <p>Komplettlösung für E-Mobilität: Beratung, Installation und Wartung von Ladestationen für Ihr Elektrofahrzeug.</p>
+                </div>
+                
+                <!-- Service 4: ANPASSBAR -->
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&q=80" alt="Netzwerktechnik" class="service-icon">
+                    <h3>Netzwerk & Sicherheit</h3>
+                    <p>Moderne Netzwerktechnik und Sicherheitssysteme für private und gewerbliche Objekte. Zuverlässig und zukunftsorientiert.</p>
+                </div>
+                
+                <!-- Service 5: ANPASSBAR -->
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600&q=80" alt="Wartung und Prüfung" class="service-icon">
+                    <h3>Wartung & Prüfung</h3>
+                    <p>Regelmäßige Wartung und gesetzlich vorgeschriebene Prüfungen elektrischer Anlagen für maximale Sicherheit.</p>
+                </div>
+                
+                <!-- Service 6: ANPASSBAR -->
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&q=80" alt="Reparaturservice" class="service-icon">
+                    <h3>Reparaturservice</h3>
+                    <p>Schneller und zuverlässiger Reparaturservice bei Störungen. Unser Notdienst ist für Sie im Einsatz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Über uns</h2>
+                    <!-- ANPASSBAR: Firmeninfo -->
+                    <p>
+                        Als Meisterbetrieb mit langjähriger Erfahrung stehen wir für Qualität, Sicherheit und Zuverlässigkeit in allen Fragen der Elektrotechnik. 
+                    </p>
+                    <p>
+                        Unser Team aus qualifizierten Fachkräften arbeitet nach neuesten Standards und bildet sich kontinuierlich weiter. Ob Privatkunde oder Gewerbetreibender – wir sind Ihr kompetenter Partner für alle elektrischen Anlagen.
+                    </p>
+                    <p>
+                        Vertrauen Sie auf handwerkliche Präzision, termingerechte Ausführung und faire Preise. Ihre Zufriedenheit ist unser Anspruch.
+                    </p>
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1621905252472-3d0c5e4eeefd?w=800&q=80" alt="Elektrofachkraft bei der Arbeit" class="about-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="container">
+            <h2 class="section-title">Kontakt</h2>
+            
+            <div class="contact-wrapper">
+                <!-- Contact Info: ANPASSBAR -->
+                <div class="contact-info">
+                    <h3>Kontaktinformationen</h3>
+                    
+                    <div class="contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+                        </svg>
+                        <a href="tel:+4912345678900">+49 (0) 1234 / 567 89 00</a>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                        <a href="mailto:info@elektro-muster.de">info@elektro-muster.de</a>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                        <div>
+                            Musterstraße 123<br>
+                            12345 Musterstadt
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="contact-form">
+                    <h3>Nachricht senden</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">E-Mail *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Ihre Nachricht *</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Nachricht senden</button>
+                        
+                        <div class="success-message" id="successMessage">
+                            ✓ Vielen Dank! Ihre Nachricht wurde gesendet. Wir melden uns zeitnah bei Ihnen.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <!-- ANPASSBAR: Footer-Links -->
+                <a href="#impressum">Impressum</a>
+                <a href="#datenschutz">Datenschutz</a>
+                <a href="#agb">AGB</a>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Elektro Muster GmbH. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript für Kontaktformular -->
+    <script>
+        // Formular-Handler
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Erfolgs-Nachricht anzeigen
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+            
+            // Formular zurücksetzen
+            this.reset();
+            
+            // Nachricht nach 5 Sekunden ausblenden
+            setTimeout(function() {
+                successMessage.classList.remove('show');
+            }, 5000);
+            
+            // HINWEIS: Hier könnte eine echte Formular-Übermittlung implementiert werden
+            // z.B. per Fetch-API an einen Server-Endpoint oder E-Mail-Service
+        });
+        
+        // Smooth Scroll für Anchor-Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#impressum' && href !== '#datenschutz' && href !== '#agb') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
