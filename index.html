@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Elektro Muster GmbH - Ihr Meisterbetrieb für Elektroinstallationen, Smart Home und E-Mobilität">
-    <title>Elektro Muster GmbH - Meisterbetrieb für Elektrotechnik</title>
+    <meta name="description" content="Fabian Giesel Elektrotechnik Meisterbetrieb GmbH - Ihr Meisterbetrieb für Elektroinstallationen, Smart Home, E-Mobilität und Photovoltaik">
+    <title>Fabian Giesel Elektrotechnik Meisterbetrieb GmbH</title>
     
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -35,7 +34,6 @@
             overflow-x: hidden;
         }
         
-        /* Header & Hero Section */
         .hero {
             position: relative;
             height: 600px;
@@ -61,7 +59,6 @@
             letter-spacing: -1px;
         }
         
-        /* WICHTIG: Dieser Subtitel kann einfach angepasst werden */
         .hero-subtitle {
             font-size: 1.2rem;
             font-weight: 400;
@@ -90,7 +87,6 @@
             }
         }
         
-        /* Container & Sections */
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -120,7 +116,6 @@
             border-radius: 2px;
         }
         
-        /* Services Section */
         .services {
             background-color: var(--bg-light);
         }
@@ -165,7 +160,58 @@
             line-height: 1.8;
         }
         
-        /* About Section */
+        .photovoltaik {
+            background: linear-gradient(135deg, rgba(0,102,204,0.05) 0%, rgba(255,215,0,0.05) 100%);
+        }
+        
+        .pv-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .pv-text h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .pv-text p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+        
+        .pv-benefits {
+            list-style: none;
+            margin-top: 30px;
+        }
+        
+        .pv-benefits li {
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 1.05rem;
+            color: var(--text-gray);
+        }
+        
+        .pv-benefits li:before {
+            content: '✓';
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .pv-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        
         .about {
             background: var(--white);
         }
@@ -198,7 +244,6 @@
             box-shadow: var(--shadow);
         }
         
-        /* Contact Section */
         .contact {
             background: var(--bg-light);
         }
@@ -247,7 +292,6 @@
             color: var(--primary-color);
         }
         
-        /* Contact Form */
         .contact-form {
             background: var(--white);
             padding: 40px;
@@ -316,7 +360,6 @@
             transform: translateY(0);
         }
         
-        /* Footer */
         footer {
             background: #1a1a1a;
             color: var(--white);
@@ -336,6 +379,7 @@
             color: var(--white);
             text-decoration: none;
             transition: color 0.3s ease;
+            cursor: pointer;
         }
         
         .footer-links a:hover {
@@ -349,7 +393,108 @@
             font-size: 0.9rem;
         }
         
-        /* Responsive Design */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            margin: 20px;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: var(--text-gray);
+            cursor: pointer;
+            background: none;
+            border: none;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            background: var(--bg-light);
+        }
+        
+        .modal-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .modal-content h3 {
+            color: var(--text-dark);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .modal-content p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .success-message {
+            display: none;
+            background: #4caf50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
         @media (max-width: 768px) {
             .hero h1 {
                 font-size: 2.2rem;
@@ -371,6 +516,10 @@
                 grid-template-columns: 1fr;
             }
             
+            .pv-content {
+                grid-template-columns: 1fr;
+            }
+            
             .about-content {
                 grid-template-columns: 1fr;
             }
@@ -382,91 +531,60 @@
             section {
                 padding: 50px 0;
             }
-        }
-        
-        /* Success Message */
-        .success-message {
-            display: none;
-            background: #4caf50;
-            color: white;
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 20px;
-            text-align: center;
-        }
-        
-        .success-message.show {
-            display: block;
-            animation: fadeIn 0.5s ease;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+            
+            .modal-content {
+                padding: 30px 20px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
-            <!-- ANPASSBAR: Firmenname -->
-            <h1>Elektro Muster GmbH</h1>
-            
-            <!-- ANPASSBAR: Untertitel/Tagline -->
+            <h1>Fabian Giesel Elektrotechnik Meisterbetrieb GmbH</h1>
             <p class="hero-tagline">Ihr Meisterbetrieb für moderne Elektrotechnik</p>
-            
-            <!-- ANPASSBAR: Status-Nachricht / Hinweis 
-                 Hier können Sie Urlaubszeiten, Wartezeiten oder andere Hinweise eintragen -->
             <p class="hero-subtitle">
                 📅 Hinweis: Aktuell kann es aufgrund hoher Auftragslage zu längeren Wartezeiten kommen. Vielen Dank für Ihr Verständnis!
             </p>
         </div>
     </section>
 
-    <!-- Services Section -->
     <section class="services">
         <div class="container">
             <h2 class="section-title">Unsere Leistungen</h2>
             
             <div class="services-grid">
-                <!-- Service 1: ANPASSBAR -->
                 <div class="service-card">
                     <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80" alt="Elektroinstallation" class="service-icon">
                     <h3>Elektroinstallationen</h3>
                     <p>Professionelle Installation elektrischer Anlagen im Neu- und Altbau. Von der Planung bis zur Abnahme – alles aus einer Hand.</p>
                 </div>
                 
-                <!-- Service 2: ANPASSBAR -->
                 <div class="service-card">
                     <img src="https://images.unsplash.com/photo-1558002038-1055907df827?w=600&q=80" alt="Smart Home" class="service-icon">
                     <h3>Smart Home Lösungen</h3>
                     <p>Intelligente Gebäudetechnik für mehr Komfort und Energieeffizienz. Wir machen Ihr Zuhause smart und zukunftssicher.</p>
                 </div>
                 
-                <!-- Service 3: ANPASSBAR -->
                 <div class="service-card">
                     <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=600&q=80" alt="E-Mobilität" class="service-icon">
                     <h3>Wallbox Installation</h3>
                     <p>Komplettlösung für E-Mobilität: Beratung, Installation und Wartung von Ladestationen für Ihr Elektrofahrzeug.</p>
                 </div>
                 
-                <!-- Service 4: ANPASSBAR -->
                 <div class="service-card">
                     <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&q=80" alt="Netzwerktechnik" class="service-icon">
                     <h3>Netzwerk & Sicherheit</h3>
                     <p>Moderne Netzwerktechnik und Sicherheitssysteme für private und gewerbliche Objekte. Zuverlässig und zukunftsorientiert.</p>
                 </div>
                 
-                <!-- Service 5: ANPASSBAR -->
                 <div class="service-card">
                     <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600&q=80" alt="Wartung und Prüfung" class="service-icon">
                     <h3>Wartung & Prüfung</h3>
                     <p>Regelmäßige Wartung und gesetzlich vorgeschriebene Prüfungen elektrischer Anlagen für maximale Sicherheit.</p>
                 </div>
                 
-                <!-- Service 6: ANPASSBAR -->
                 <div class="service-card">
                     <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&q=80" alt="Reparaturservice" class="service-icon">
                     <h3>Reparaturservice</h3>
@@ -476,13 +594,41 @@
         </div>
     </section>
 
-    <!-- About Section -->
+    <section class="photovoltaik">
+        <div class="container">
+            <h2 class="section-title">Photovoltaik - Nachhaltige Energie</h2>
+            
+            <div class="pv-content">
+                <div class="pv-text">
+                    <h2>Ihre eigene Solaranlage</h2>
+                    <p>
+                        Machen Sie sich unabhängig von steigenden Strompreisen und leisten Sie gleichzeitig einen wichtigen Beitrag zum Klimaschutz. Als zertifizierter Fachbetrieb begleiten wir Sie von der ersten Beratung über die professionelle Installation bis hin zur langfristigen Wartung Ihrer Photovoltaikanlage.
+                    </p>
+                    <p>
+                        Wir analysieren Ihr Dach, planen die optimale Anlagengröße und kümmern uns um alle Formalitäten – von der Anmeldung beim Netzbetreiber bis zur Inbetriebnahme. Auf Wunsch integrieren wir auch Batteriespeicher für maximale Eigenverbrauchsoptimierung.
+                    </p>
+                    
+                    <ul class="pv-benefits">
+                        <li>Deutliche Reduzierung Ihrer Stromkosten</li>
+                        <li>Unabhängigkeit von Energieversorgern</li>
+                        <li>Aktiver Beitrag zum Umweltschutz</li>
+                        <li>Wertsteigerung Ihrer Immobilie</li>
+                        <li>Attraktive Fördermöglichkeiten</li>
+                        <li>Langfristige Investition mit hoher Rendite</li>
+                    </ul>
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80" alt="Photovoltaikanlage auf Hausdach" class="pv-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section class="about">
         <div class="container">
             <div class="about-content">
                 <div class="about-text">
                     <h2>Über uns</h2>
-                    <!-- ANPASSBAR: Firmeninfo -->
                     <p>
                         Als Meisterbetrieb mit langjähriger Erfahrung stehen wir für Qualität, Sicherheit und Zuverlässigkeit in allen Fragen der Elektrotechnik. 
                     </p>
@@ -494,19 +640,17 @@
                     </p>
                 </div>
                 <div>
-                    <img src="https://images.unsplash.com/photo-1621905252472-3d0c5e4eeefd?w=800&q=80" alt="Elektrofachkraft bei der Arbeit" class="about-image">
+                    <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&q=80" alt="Elektrofachkraft bei der Arbeit" class="about-image">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
     <section class="contact">
         <div class="container">
             <h2 class="section-title">Kontakt</h2>
             
             <div class="contact-wrapper">
-                <!-- Contact Info: ANPASSBAR -->
                 <div class="contact-info">
                     <h3>Kontaktinformationen</h3>
                     
@@ -514,14 +658,14 @@
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
                         </svg>
-                        <a href="tel:+4912345678900">+49 (0) 1234 / 567 89 00</a>
+                        <a href="tel:+4991951234456">+49 9195 123 456</a>
                     </div>
                     
                     <div class="contact-item">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
                         </svg>
-                        <a href="mailto:info@elektro-muster.de">info@elektro-muster.de</a>
+                        <a href="mailto:info@elektrogiesel.de">info@elektrogiesel.de</a>
                     </div>
                     
                     <div class="contact-item">
@@ -529,13 +673,12 @@
                             <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
                         </svg>
                         <div>
-                            Musterstraße 123<br>
-                            12345 Musterstadt
+                            Hauptstraße 1<br>
+                            91325 Adelsdorf
                         </div>
                     </div>
                 </div>
                 
-                <!-- Contact Form -->
                 <div class="contact-form">
                     <h3>Nachricht senden</h3>
                     <form id="contactForm">
@@ -565,49 +708,191 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
         <div class="container">
             <div class="footer-links">
-                <!-- ANPASSBAR: Footer-Links -->
-                <a href="#impressum">Impressum</a>
-                <a href="#datenschutz">Datenschutz</a>
-                <a href="#agb">AGB</a>
+                <a onclick="openModal('impressum')">Impressum</a>
+                <a onclick="openModal('datenschutz')">Datenschutz</a>
             </div>
             
             <div class="footer-bottom">
-                <p>&copy; 2025 Elektro Muster GmbH. Alle Rechte vorbehalten.</p>
+                <p>&copy; 2025 Fabian Giesel Elektrotechnik Meisterbetrieb GmbH. Alle Rechte vorbehalten.</p>
             </div>
         </div>
     </footer>
 
-    <!-- JavaScript für Kontaktformular -->
+    <div id="impressumModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('impressum')">&times;</button>
+            <h2>Impressum</h2>
+            
+            <h3>Angaben gemäß § 5 TMG</h3>
+            <p>
+                Fabian Giesel Elektrotechnik Meisterbetrieb GmbH<br>
+                Hauptstraße 1<br>
+                91325 Adelsdorf
+            </p>
+            
+            <h3>Vertreten durch</h3>
+            <p>Geschäftsführer: Fabian Giesel</p>
+            
+            <h3>Kontakt</h3>
+            <p>
+                Telefon: +49 9195 123 456<br>
+                E-Mail: info@elektrogiesel.de
+            </p>
+            
+            <h3>Registereintrag</h3>
+            <p>
+                Eintragung im Handelsregister<br>
+                Registergericht: Amtsgericht Fürth<br>
+                Registernummer: HRB 12345
+            </p>
+            
+            <h3>Umsatzsteuer-ID</h3>
+            <p>
+                Umsatzsteuer-Identifikationsnummer gemäß §27a Umsatzsteuergesetz:<br>
+                DE123456789
+            </p>
+            
+            <h3>Berufsbezeichnung und berufsrechtliche Regelungen</h3>
+            <p>
+                Berufsbezeichnung: Elektrotechnikermeister<br>
+                Zuständige Kammer: Handwerkskammer für Mittelfranken<br>
+                Verliehen in: Deutschland
+            </p>
+            
+            <h3>Haftungsausschluss</h3>
+            <p>
+                <strong>Haftung für Inhalte:</strong><br>
+                Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen.
+            </p>
+            <p>
+                <strong>Haftung für Links:</strong><br>
+                Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.
+            </p>
+            
+            <h3>Urheberrecht</h3>
+            <p>
+                Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.
+            </p>
+        </div>
+    </div>
+
+    <div id="datenschutzModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('datenschutz')">&times;</button>
+            <h2>Datenschutzerklärung</h2>
+            
+            <h3>1. Datenschutz auf einen Blick</h3>
+            <p>
+                <strong>Allgemeine Hinweise:</strong><br>
+                Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können.
+            </p>
+            
+            <h3>2. Datenerfassung auf dieser Website</h3>
+            <p>
+                <strong>Wer ist verantwortlich für die Datenerfassung auf dieser Website?</strong><br>
+                Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten können Sie dem Impressum dieser Website entnehmen.
+            </p>
+            
+            <p>
+                <strong>Wie erfassen wir Ihre Daten?</strong><br>
+                Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen. Hierbei kann es sich z.B. um Daten handeln, die Sie in ein Kontaktformular eingeben.
+            </p>
+            
+            <p>
+                Andere Daten werden automatisch beim Besuch der Website durch unsere IT-Systeme erfasst. Das sind vor allem technische Daten (z.B. Internetbrowser, Betriebssystem oder Uhrzeit des Seitenaufrufs).
+            </p>
+            
+            <h3>3. Kontaktformular</h3>
+            <p>
+                Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert.
+            </p>
+            <p>
+                Diese Daten geben wir nicht ohne Ihre Einwilligung weiter. Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage mit der Erfüllung eines Vertrags zusammenhängt oder zur Durchführung vorvertraglicher Maßnahmen erforderlich ist.
+            </p>
+            
+            <h3>4. Ihre Rechte</h3>
+            <p>
+                Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Herkunft, Empfänger und Zweck Ihrer gespeicherten personenbezogenen Daten. Sie haben außerdem ein Recht, die Berichtigung oder Löschung dieser Daten zu verlangen.
+            </p>
+            <p>
+                Hierzu sowie zu weiteren Fragen zum Thema Datenschutz können Sie sich jederzeit unter der im Impressum angegebenen Adresse an uns wenden. Des Weiteren steht Ihnen ein Beschwerderecht bei der zuständigen Aufsichtsbehörde zu.
+            </p>
+            
+            <h3>5. Hosting</h3>
+            <p>
+                Diese Website wird extern gehostet. Die personenbezogenen Daten, die auf dieser Website erfasst werden, werden auf den Servern des Hosters gespeichert. Hierbei kann es sich v.a. um IP-Adressen, Kontaktanfragen, Meta- und Kommunikationsdaten, Vertragsdaten, Kontaktdaten, Namen, Webseitenzugriffe und sonstige Daten, die über eine Website generiert werden, handeln.
+            </p>
+            
+            <h3>6. SSL- bzw. TLS-Verschlüsselung</h3>
+            <p>
+                Diese Seite nutzt aus Sicherheitsgründen und zum Schutz der Übertragung vertraulicher Inhalte eine SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie daran, dass die Adresszeile des Browsers von "http://" auf "https://" wechselt und an dem Schloss-Symbol in Ihrer Browserzeile.
+            </p>
+            
+            <h3>7. Speicherdauer</h3>
+            <p>
+                Soweit innerhalb dieser Datenschutzerklärung keine speziellere Speicherdauer genannt wurde, verbleiben Ihre personenbezogenen Daten bei uns, bis der Zweck für die Datenverarbeitung entfällt. Wenn Sie ein berechtigtes Löschersuchen geltend machen oder eine Einwilligung zur Datenverarbeitung widerrufen, werden Ihre Daten gelöscht, sofern wir keine anderen rechtlich zulässigen Gründe für die Speicherung Ihrer personenbezogenen Daten haben.
+            </p>
+            
+            <p style="margin-top: 30px; font-size: 0.9rem; color: #999;">
+                Stand: November 2025
+            </p>
+        </div>
+    </div>
+
     <script>
-        // Formular-Handler
         document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
             
-            // Erfolgs-Nachricht anzeigen
             const successMessage = document.getElementById('successMessage');
             successMessage.classList.add('show');
             
-            // Formular zurücksetzen
             this.reset();
             
-            // Nachricht nach 5 Sekunden ausblenden
             setTimeout(function() {
                 successMessage.classList.remove('show');
             }, 5000);
-            
-            // HINWEIS: Hier könnte eine echte Formular-Übermittlung implementiert werden
-            // z.B. per Fetch-API an einen Server-Endpoint oder E-Mail-Service
         });
         
-        // Smooth Scroll für Anchor-Links
+        function openModal(type) {
+            const modal = document.getElementById(type + 'Modal');
+            if (modal) {
+                modal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        function closeModal(type) {
+            const modal = document.getElementById(type + 'Modal');
+            if (modal) {
+                modal.classList.remove('show');
+                document.body.style.overflow = 'auto';
+            }
+        }
+        
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('show');
+                document.body.style.overflow = 'auto';
+            }
+        }
+        
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modals = document.querySelectorAll('.modal.show');
+                modals.forEach(modal => {
+                    modal.classList.remove('show');
+                    document.body.style.overflow = 'auto';
+                });
+            }
+        });
+        
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 const href = this.getAttribute('href');
-                if (href !== '#impressum' && href !== '#datenschutz' && href !== '#agb') {
+                if (href !== '#impressum' && href !== '#datenschutz') {
                     e.preventDefault();
                     const target = document.querySelector(href);
                     if (target) {
